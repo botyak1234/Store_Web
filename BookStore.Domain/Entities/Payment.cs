@@ -1,0 +1,15 @@
+namespace BookStore.Domain.Entities
+{
+    public enum PaymentStatus { Created, Completed, Failed }
+
+
+    public class Payment
+    {
+        public Guid Id { get; set; }
+        public Guid OrderId { get; set; }
+        public Order? Order { get; set; }
+        public decimal Amount { get; set; }
+        public PaymentStatus Status { get; set; }
+        public string? Provider { get; set; }
+    }
+}

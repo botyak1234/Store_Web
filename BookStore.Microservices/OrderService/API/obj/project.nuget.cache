@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "2OP6jO5q27I=",
+  "success": true,
+  "projectFilePath": "E:\\Bookstore\\BookStore.Microservices\\OrderService\\API\\OrderService.API\\OrderService.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Danil\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.7\\microsoft.aspnetcore.openapi.9.0.7.nupkg.sha512",
+    "C:\\Users\\Danil\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}

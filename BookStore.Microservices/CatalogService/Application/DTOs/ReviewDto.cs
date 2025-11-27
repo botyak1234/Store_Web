@@ -1,0 +1,1 @@
+public record ReviewDto(Guid Id, Guid ProductId, Guid CustomerId, int Rating, string? Comment, DateTime CreatedAt);
