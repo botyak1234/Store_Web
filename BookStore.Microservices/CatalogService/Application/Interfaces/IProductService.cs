@@ -1,7 +1,7 @@
-using BookStore.Application.DTOs;
+using CatalogService.Application.DTOs;
 
 
-namespace BookStore.Application.Interfaces
+namespace CatalogService.Application.Interfaces
 {
     public interface IProductService
     {

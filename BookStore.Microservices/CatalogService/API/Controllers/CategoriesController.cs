@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using BookStore.Application.Interfaces;
-using BookStore.Application.Requests;
+using CatalogService.Application.Interfaces;
+using CatalogService.Application.Requests;
 
 [ApiController]
 [Route("api/[controller]")]

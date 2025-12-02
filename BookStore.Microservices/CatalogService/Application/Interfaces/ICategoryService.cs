@@ -1,5 +1,5 @@
-using BookStore.Application.DTOs;
-using BookStore.Application.Requests;
+using CatalogService.Application.DTOs;
+using CatalogService.Application.Requests;
 
 public interface ICategoryService
 {

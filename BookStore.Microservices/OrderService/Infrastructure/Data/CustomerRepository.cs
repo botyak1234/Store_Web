@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using BookStore.Domain.Entities;
-using BookStore.Domain.Interfaces;
+using OrderService.Microservices.OrderService.Domain.Entities;
+using OrderService.Domain.Interfaces;
 
-namespace BookStore.Infrastructure.Data;
+namespace OrderService.Infrastructure.Data;
 
 public class CustomerRepository : GenericRepository<Customer>, ICustomerRepository
 {

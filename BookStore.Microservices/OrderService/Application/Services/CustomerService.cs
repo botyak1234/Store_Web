@@ -1,8 +1,8 @@
 using AutoMapper;
-using BookStore.Domain.Entities;
-using BookStore.Domain.Interfaces;
-using BookStore.Application.DTOs;
-using BookStore.Application.Requests;
+using OrderService.Domain.Entities;
+using OrderService.Domain.Interfaces;
+using OrderService.Application.DTOs;
+using OrderService.Application.Requests;
 
 public class CustomerService : ICustomerService
 {
@@ -23,6 +23,13 @@ public class CustomerService : ICustomerService
         entity.Id = Guid.NewGuid();
         await _repo.AddAsync(entity);
         await _uow.SaveChangesAsync();
+
+        _publisher.Publish(
+            "customer_exchange",
+            "customer.created",
+            new { entity.Id, entity.Name, entity.Email }
+        );
+        
         return _mapper.Map<CustomerDto>(entity);
     }
 

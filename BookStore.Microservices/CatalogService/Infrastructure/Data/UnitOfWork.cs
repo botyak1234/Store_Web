@@ -1,6 +1,6 @@
-using BookStore.Domain.Interfaces;
+using CatalogService.Domain.Interfaces;
 
-namespace BookStore.Infrastructure.Data;
+namespace CatalogService.Infrastructure.Data;
 
 public class UnitOfWork : IUnitOfWork
 {

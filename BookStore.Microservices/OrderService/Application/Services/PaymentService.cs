@@ -1,9 +1,9 @@
 using AutoMapper;
-using BookStore.Application.DTOs;
-using BookStore.Application.Interfaces;
-using BookStore.Domain.Interfaces;
+using OrderService.Application.DTOs;
+using OrderService.Application.Interfaces;
+using OrderService.Domain.Interfaces;
 
-namespace BookStore.Application.Services;
+namespace OrderService.Application.Services;
 
 public class PaymentService : IPaymentService
 {
@@ -34,6 +34,13 @@ public class PaymentService : IPaymentService
         await _uow.Payments.AddAsync(entity);
         await _uow.SaveChangesAsync();
         return _mapper.Map<PaymentDto>(entity);
+
+        _publisher.Publish(
+            "payment_exchange",
+            "payment.completed",
+            new { entity.Id, entity.OrderId, entity.Amount }
+        );
+
     }
 
     public async Task<PaymentDto> UpdateAsync(int id, PaymentDto dto)

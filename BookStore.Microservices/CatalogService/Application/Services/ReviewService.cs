@@ -1,9 +1,9 @@
 using AutoMapper;
-using BookStore.Application.DTOs;
-using BookStore.Application.Interfaces;
-using BookStore.Domain.Interfaces;
+using CatalogService.Application.DTOs;
+using CatalogService.Application.Interfaces;
+using CatalogService.Domain.Interfaces;
 
-namespace BookStore.Application.Services;
+namespace CatalogService.Application.Services;
 
 public class ReviewService : IReviewService
 {

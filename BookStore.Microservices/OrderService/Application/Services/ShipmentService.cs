@@ -1,9 +1,9 @@
 using AutoMapper;
-using BookStore.Application.DTOs;
-using BookStore.Application.Interfaces;
-using BookStore.Domain.Interfaces;
+using OrderService.Application.DTOs;
+using OrderService.Application.Interfaces;
+using OrderService.Domain.Interfaces;
 
-namespace BookStore.Application.Services;
+namespace OrderService.Application.Services;
 
 public class ShipmentService : IShipmentService
 {

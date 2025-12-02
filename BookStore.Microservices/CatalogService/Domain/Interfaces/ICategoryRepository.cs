@@ -1,6 +1,6 @@
-using BookStore.Domain.Entities;
+using CatalogService.Domain.Entities;
 
-namespace BookStore.Domain.Interfaces;
+namespace CatalogService.Domain.Interfaces;
 
 public interface ICategoryRepository : IRepository<Category>
 {

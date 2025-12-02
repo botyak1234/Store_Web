@@ -1,6 +1,6 @@
-using BookStore.Domain.Entities;
+using OrderService.Domain.Entities;
 
-namespace BookStore.Domain.Interfaces;
+namespace OrderService.Domain.Interfaces;
 
 public interface IPaymentRepository : IRepository<Payment>
 {

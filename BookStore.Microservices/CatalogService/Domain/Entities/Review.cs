@@ -1,4 +1,4 @@
-namespace BookStore.Domain.Entities
+namespace CatalogService.Domain.Entities
 {
     public class Review
     {

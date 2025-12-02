@@ -1,4 +1,4 @@
-namespace BookStore.Domain.Entities
+namespace OrderService.Domain.Entities
 {
     public enum OrderStatus { Pending, Paid, Shipped, Completed, Cancelled }
 

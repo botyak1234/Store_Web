@@ -1,7 +1,7 @@
-using BookStore.Domain.ValueObjects;
+using CustomerService.Domain.ValueObjects;
 
 
-namespace BookStore.Domain.Entities
+namespace CustomerService.Domain.Entities
 {
     public class Customer
     {

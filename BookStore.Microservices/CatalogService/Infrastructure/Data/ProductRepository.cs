@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using BookStore.Domain.Entities;
-using BookStore.Domain.Interfaces;
+using CatalogService.Domain.Entities;
+using CatalogService.Domain.Interfaces;
 
-namespace BookStore.Infrastructure.Data;
+namespace CatalogService.Infrastructure.Data;
 
 public class ProductRepository : GenericRepository<Product>, IProductRepository
 {

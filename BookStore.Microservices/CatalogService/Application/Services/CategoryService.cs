@@ -1,8 +1,8 @@
 using AutoMapper;
-using BookStore.Domain.Entities;
-using BookStore.Domain.Interfaces;
-using BookStore.Application.DTOs;
-using BookStore.Application.Requests;
+using CatalogService.Domain.Entities;
+using CatalogService.Domain.Interfaces;
+using CatalogService.Application.DTOs;
+using CatalogService.Application.Requests;
 
 public class CategoryService : ICategoryService
 {

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using BookStore.Application.Interfaces;
-using BookStore.Application.DTOs;
+using OrderService.Application.Interfaces;
+using OrderService.Application.DTOs;
 
 [ApiController]
 [Route("api/[controller]")]

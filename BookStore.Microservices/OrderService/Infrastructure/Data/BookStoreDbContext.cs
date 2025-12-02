@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using BookStore.Domain.Entities;
-using BookStore.Domain.ValueObjects;
+using OrderService.Domain.Entities;
+using OrderService.Domain.ValueObjects;
 
-namespace BookStore.Infrastructure.Data
+namespace OrderService.Infrastructure.Data
 {
     public class BookStoreDbContext : DbContext
     {

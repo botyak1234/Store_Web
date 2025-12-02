@@ -1,8 +1,8 @@
 using AutoMapper;
-using BookStore.Domain.Entities;
-using BookStore.Domain.Interfaces;
-using BookStore.Application.DTOs;
-using BookStore.Application.Requests;
+using OrderService.Domain.Entities;
+using OrderService.Domain.Interfaces;
+using OrderService.Application.DTOs;
+using OrderService.Application.Requests;
 
 public class OrderService : IOrderService
 {
@@ -31,7 +31,6 @@ public class OrderService : IOrderService
 
     public async Task<OrderDto> CreateOrderAsync(CreateOrderRequest request)
     {
-        // Basic checks
         var order = new Order
         {
             Id = Guid.NewGuid(),
@@ -51,7 +50,7 @@ public class OrderService : IOrderService
             var inv = (await _inventoryRepo.ListAsync()).FirstOrDefault(i => i.ProductId == it.ProductId);
             if (inv == null || inv.Quantity < it.Quantity) throw new InvalidOperationException($"Insufficient inventory for product {it.ProductId}");
 
-            // decrement inventory
+
             inv.Quantity -= it.Quantity;
             _inventoryRepo.Update(inv);
 
@@ -69,7 +68,7 @@ public class OrderService : IOrderService
             total += product.Price * it.Quantity;
         }
 
-        // create a Payment stub (status Created)
+
         var payment = new Payment
         {
             Id = Guid.NewGuid(),
@@ -78,12 +77,18 @@ public class OrderService : IOrderService
             Status = PaymentStatus.Created,
             Provider = null
         };
-        await _orderRepo.Update(order); // ensure tracked
-        await _orderItemRepo.AddAsync(new OrderItem()); // no-op placeholder guard is ok but better pattern would be repository aggregates - simplified here
-
-        // persist
+        await _orderRepo.Update(order); 
+        await _orderItemRepo.AddAsync(new OrderItem()); /
         await _uow.SaveChangesAsync();
-
+        _publisher.Publish(
+            exchange: "order_exchange",
+            routingKey: "order.created",
+            message: new
+            {
+                OrderId = order.Id,
+                CustomerId = order.CustomerId
+            }
+        );
         var dto = _mapper.Map<OrderDto>(order);
         return dto with { Total = total };
     }

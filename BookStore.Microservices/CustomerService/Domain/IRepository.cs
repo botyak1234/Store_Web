@@ -1,4 +1,4 @@
-namespace BookStore.Domain.Interfaces
+namespace CustomerService.Domain.Interfaces
 {
     public interface IRepository<T> where T : class
     {

@@ -1,6 +1,6 @@
-using BookStore.Domain.Interfaces;
+using OrderService.Domain.Interfaces;
 
-namespace BookStore.Infrastructure.Data;
+namespace OrderService.Infrastructure.Data;
 
 public class UnitOfWork : IUnitOfWork
 {

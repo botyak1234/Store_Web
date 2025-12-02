@@ -1,6 +1,6 @@
 using System;
 
-namespace BookStore.Domain.Common
+namespace CatalogService.Domain.Common
 {
     public abstract class BaseEntity
     {

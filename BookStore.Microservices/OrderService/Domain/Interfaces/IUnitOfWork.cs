@@ -1,4 +1,4 @@
-namespace BookStore.Domain.Interfaces;
+namespace OrderService.Domain.Interfaces;
 
 public interface IUnitOfWork
 {

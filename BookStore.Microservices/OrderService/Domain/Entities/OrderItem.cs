@@ -1,4 +1,4 @@
-namespace BookStore.Domain.Entities
+namespace OrderService.Domain.Entities
 {
     public class OrderItem
     {

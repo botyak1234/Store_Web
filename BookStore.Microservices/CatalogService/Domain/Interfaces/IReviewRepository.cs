@@ -1,4 +1,4 @@
-using BookStore.Domain.Entities;
+using CatalogService.Domain.Entities;
 
 namespace BookStore.Domain.Interfaces;
 

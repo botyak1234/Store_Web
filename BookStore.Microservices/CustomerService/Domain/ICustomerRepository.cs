@@ -1,6 +1,6 @@
-using BookStore.Domain.Entities;
+using CustomerService.Domain.Entities;
 
-namespace BookStore.Domain.Interfaces;
+namespace CustomerService.Domain.Interfaces;
 
 public interface ICustomerRepository : IRepository<Customer>
 {

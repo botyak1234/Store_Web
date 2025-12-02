@@ -1,1 +1,8 @@
-public record CustomerDto(Guid Id, string FirstName, string LastName, string Email, string? Street, string? City, string? State, string? ZipCode, string? Country);
+namespace CustomerService.Application.DTOs
+{
+    public class CustomerDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+    }
+}

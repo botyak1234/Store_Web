@@ -1,9 +1,8 @@
-﻿namespace CustomerService.Application.Requests
+namespace CustomerService.Application.Requests
 {
     public class UpdateCustomerRequest
     {
-        public int Id { get; set; }
-        public string FullName { get; set; }
-        public string Email { get; set; }
+        public Guid Id { get; set; }
+        public string Name { get; set; } = string.Empty;
     }
 }

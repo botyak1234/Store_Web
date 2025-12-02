@@ -1,1 +1,7 @@
-public record CreateCustomerRequest(string FirstName, string LastName, string Email, string? Street, string? City, string? State, string? ZipCode, string? Country);
+namespace CustomerService.Application.Requests
+{
+    public class CreateCustomerRequest
+    {
+        public string Name { get; set; } = string.Empty;
+    }
+}

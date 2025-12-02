@@ -1,6 +1,6 @@
 using BookStore.Application.DTOs;
 
-namespace BookStore.Application.Interfaces;
+namespace OrderService.Application.Interfaces;
 
 public interface IShipmentService
 {

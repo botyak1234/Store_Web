@@ -1,4 +1,4 @@
-namespace BookStore.Domain.Entities
+namespace OrderService.Domain.Entities
 {
     public enum PaymentStatus { Created, Completed, Failed }
 

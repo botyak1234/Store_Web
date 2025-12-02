@@ -1,11 +1,11 @@
-using BookStore.Application.DTOs;
-using BookStore.Application.Interfaces;
-using BookStore.Application.Requests;
-using BookStore.Domain.Entities;
-using BookStore.Domain.Interfaces;
+using CatalogService.Application.DTOs;
+using CatalogService.Application.Interfaces;
+using CatalogService.Application.Requests;
+using CatalogService.Domain.Entities;
+using CatalogService.Domain.Interfaces;
 
 
-namespace BookStore.Application.Services
+namespace CatalogService.Application.Services
 {
     public class ProductService : IProductService
     {

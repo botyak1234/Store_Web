@@ -1,40 +1,48 @@
-using AutoMapper;
-using BookStore.Domain.Entities;
-using BookStore.Domain.Interfaces;
-using BookStore.Application.DTOs;
-using BookStore.Application.Requests;
+using CustomerService.Application.Interfaces;
+using CustomerService.Application.DTOs;
+using CustomerService.Application.Requests;
+using CustomerService.Domain.Entities;
+using CustomerService.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
-public class CustomerService : ICustomerService
+namespace CustomerService.Application.Services
 {
-    private readonly IRepository<Customer> _repo;
-    private readonly IUnitOfWork _uow;
-    private readonly IMapper _mapper;
-
-    public CustomerService(IRepository<Customer> repo, IUnitOfWork uow, IMapper mapper)
+    public class CustomerServiceImpl : ICustomerService
     {
-        _repo = repo;
-        _uow = uow;
-        _mapper = mapper;
-    }
+        private readonly CustomerServiceDbContext _context;
+        public CustomerServiceImpl(CustomerServiceDbContext context) => _context = context;
 
-    public async Task<CustomerDto> CreateAsync(CreateCustomerRequest request)
-    {
-        var entity = _mapper.Map<Customer>(request);
-        entity.Id = Guid.NewGuid();
-        await _repo.AddAsync(entity);
-        await _uow.SaveChangesAsync();
-        return _mapper.Map<CustomerDto>(entity);
-    }
+        public async Task<IEnumerable<CustomerDto>> ListAsync() =>
+            await _context.Customers.Select(c => new CustomerDto { Id = c.Id, Name = c.Name }).ToListAsync();
 
-    public async Task<CustomerDto?> GetByIdAsync(Guid id)
-    {
-        var e = await _repo.GetByIdAsync(id);
-        return e == null ? null : _mapper.Map<CustomerDto>(e);
-    }
+        public async Task<CustomerDto?> GetByIdAsync(Guid id) =>
+            await _context.Customers
+                .Where(c => c.Id == id)
+                .Select(c => new CustomerDto { Id = c.Id, Name = c.Name })
+                .FirstOrDefaultAsync();
 
-    public async Task<IEnumerable<CustomerDto>> ListAsync()
-    {
-        var list = await _repo.ListAsync();
-        return list.Select(x => _mapper.Map<CustomerDto>(x));
+        public async Task<CustomerDto> CreateAsync(CreateCustomerRequest request)
+        {
+            var entity = new Customer { Id = Guid.NewGuid(), Name = request.Name };
+            _context.Customers.Add(entity);
+            await _context.SaveChangesAsync();
+            return new CustomerDto { Id = entity.Id, Name = entity.Name };
+        }
+
+        public async Task UpdateAsync(UpdateCustomerRequest request)
+        {
+            var entity = await _context.Customers.FindAsync(request.Id);
+            if (entity == null) throw new Exception(""Customer not found"");
+            entity.Name = request.Name;
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(Guid id)
+        {
+            var entity = await _context.Customers.FindAsync(id);
+            if (entity == null) throw new Exception(""Customer not found"");
+            _context.Customers.Remove(entity);
+            await _context.SaveChangesAsync();
+        }
     }
 }
